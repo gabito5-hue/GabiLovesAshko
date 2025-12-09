@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GabilovesAshko</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #ff84d2;
+        font-family: Arial, sans-serif;
+        margin: 0;
+      }
+      .animation-box {
+        max-width: 600px;
+        text-align: center;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        min-height: 150px;
+        position: relative;
+      }
+      .animation-box > div {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        opacity: 0;
+        transition: opacity 1s ease-out;
+      }
+      .animation-box > div.active {
+        opacity: 1;
+        position: relative;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="animation-box">
+      <div class="first-text active">
+        В очите ми - ти си звезда! В живота ми - ти си моята съдба!</div>
+      <div class="second-text">Любимата част от деня ми е времето ни прекарано заедно!</div>
+      <div class="third-text">Ти си моят дом! Ти си моето щастие! Ти си моята усмивка!</div>
+      <div class="fourth-text">Твоята липса е олицетворение на страха!</div>
+      <div class="fifth-text">Благословена съм,че те имам!</div>
+      <div class="sixt-text">Само за мен си и никога няма да те пусна!</div>
+      <div class="seventh-text">ТИ СИ МИ ВСИЧКО! ОБИЧАМ ТЕ!</div>
+    <script>
+      const texts = document.querySelectorAll(".animation-box > div");
+      let current = 0;
+      function showNextText() {
+        texts[current].classList.remove("active");
+        current = (current + 1) % texts.length;
+        texts[current].classList.add("active");
+      }
+      setInterval(showNextText, 3000);
+    </script>
+  </body>
+</html>
